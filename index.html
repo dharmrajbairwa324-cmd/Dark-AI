@@ -1,53 +1,204 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DARK AI</title>
- <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#080611">
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#080611;color:white;
- font-family:Arial,sans-serif;padding:20px;
-}
-header{text-align:center;padding:25px 0}
-h1{color:#b66cff;font-size:38px;margin:5px}
-header p{color:#aaa}
-h2{color:#d6aaff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{
- background:#171126;border:1px solid #6633a0;
- border-radius:15px;padding:20px 10px;
- text-align:center;color:white;font-size:16px;
-}
-.card span{display:block;font-size:28px;margin-bottom:10px}
-.card:active{background:#39205c}
-footer{text-align:center;color:#888;margin-top:35px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080611">
+
+  <title>DARK AI - Your AI, Your Power</title>
+
+  <link rel="manifest" href="./manifest.json">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #080611;
+      color: white;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      padding: 18px;
+    }
+
+    header {
+      text-align: center;
+      padding: 35px 10px;
+    }
+
+    header h1 {
+      font-size: 38px;
+      color: #c084fc;
+      text-shadow: 0 0 18px #8b5cf6;
+    }
+
+    header p {
+      color: #aaa;
+      margin-top: 10px;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 8px 15px;
+      border: 1px solid #7136a8;
+      border-radius: 30px;
+      color: #d8b4fe;
+      font-size: 12px;
+    }
+
+    h2 {
+      color: #d8b4fe;
+      margin: 15px 0 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .card {
+      background: linear-gradient(145deg, #211431, #110d1c);
+      border: 1px solid #673ab7;
+      border-radius: 17px;
+      padding: 24px 10px;
+      text-align: center;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      min-height: 125px;
+    }
+
+    .card:active {
+      transform: scale(0.96);
+      background: #39205c;
+    }
+
+    .card span {
+      display: block;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+    }
+
+    .card p {
+      color: #aaa;
+      font-size: 11px;
+      margin-top: 7px;
+    }
+
+    .notice {
+      margin-top: 25px;
+      padding: 16px;
+      background: #171126;
+      border-radius: 12px;
+      border: 1px solid #49316a;
+      color: #c9b4e8;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      color: #777;
+      margin: 30px 0 15px;
+      font-size: 12px;
+    }
+
+    @media (min-width: 600px) {
+      body {
+        max-width: 750px;
+        margin: auto;
+      }
+
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
 </head>
+
 <body>
-<header>
-<h1>⚡ DARK AI</h1>
-<p>Your AI, Your Power</p>
-</header>
-<h2>Explore AI Tools</h2>
-<div class="grid">
-<div class="card"><span>💬</span>AI Chat</div>
-<div class="card"><span>🎨</span>AI Image</div>
-<div class="card"><span>🎬</span>AI Video</div>
-<div class="card"><span>🎙️</span>AI Voice</div>
-<div class="card"><span>💻</span>AI Code</div>
-<div class="card"><span>📄</span>AI PDF Reader</div>
-</div>
-<footer>DARK AI © 2026</footer>
- <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js");
-  });
-}
- </script>
+
+  <header>
+    <h1>⚡ DARK AI</h1>
+    <p>Your AI, Your Power</p>
+    <div class="status">● AI PLATFORM</div>
+  </header>
+
+  <h2>🚀 Explore AI Tools</h2>
+
+  <main class="grid">
+
+    <button class="card" onclick="openTool('AI Chat')">
+      <span>💬</span>
+      <h3>AI Chat</h3>
+      <p>Smart AI Assistant</p>
+    </button>
+
+    <button class="card" onclick="openTool('AI Image Generator')">
+      <span>🎨</span>
+      <h3>AI Image</h3>
+      <p>Create Amazing Images</p>
+    </button>
+
+    <button class="card" onclick="openTool('AI Video Generator')">
+      <span>🎬</span>
+      <h3>AI Video</h3>
+      <p>Create AI Videos</p>
+    </button>
+
+    <button class="card" onclick="openTool('AI Voice Generator')">
+      <span>🎙️</span>
+      <h3>AI Voice</h3>
+      <p>Generate AI Voice</p>
+    </button>
+
+    <button class="card" onclick="openTool('AI Code Generator')">
+      <span>💻</span>
+      <h3>AI Code</h3>
+      <p>Build With AI</p>
+    </button>
+
+    <button class="card" onclick="openTool('AI PDF Reader')">
+      <span>📄</span>
+      <h3>AI PDF Reader</h3>
+      <p>Read PDF With AI</p>
+    </button>
+
+  </main>
+
+  <div class="notice">
+    🌟 Welcome to DARK AI!<br>
+    Your powerful AI platform is under development.
+  </div>
+
+  <footer>
+    DARK AI © 2026 | All Rights Reserved
+  </footer>
+
+  <script>
+    function openTool(name) {
+      alert(name + " is coming soon! 🚀");
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .catch(error => {
+            console.log("Service Worker Error:", error);
+          });
+      });
+    }
+  </script>
+
 </body>
 </html>
