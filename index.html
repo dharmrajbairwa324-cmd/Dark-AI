@@ -185,20 +185,67 @@
     DARK AI © 2026 | All Rights Reserved
   </footer>
 
-  <script>
-    function openTool(name) {
-      alert(name + " is coming soon! 🚀");
-    }
 
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js")
-          .catch(error => {
-            console.log("Service Worker Error:", error);
-          });
-      });
-    }
-  </script>
+<script>
+const WORKER_URL = "https://dark-ai-backend.frexxyzexx323.workers.dev/";
+
+function openTool(name) {
+  if (name === "AI Chat") {
+    document.getElementById("chatBox").style.display = "block";
+    return;
+  }
+  alert(name + " is coming soon! 🚀");
+}
+
+async function sendMessage() {
+  const input = document.getElementById("chatInput");
+  const output = document.getElementById("chatOutput");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  output.innerHTML += "<p><b>You:</b> " +
+    escapeHTML(message) + "</p>";
+  input.value = "";
+
+  const loading = document.createElement("p");
+  loading.textContent = "DARK AI is thinking...";
+  output.appendChild(loading);
+
+  try {
+    const response = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message })
+    });
+
+    const data = await response.json();
+    loading.textContent = data.reply || data.error || "No reply";
+  } catch (error) {
+    loading.textContent = "Connection error. Please try again.";
+  }
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.log(error));
+  });
+}
+</script>
+
 
 </body>
 </html>
