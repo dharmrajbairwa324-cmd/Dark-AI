@@ -1,0 +1,9 @@
+{
+  "name": "DARK AI",
+  "short_name": "DARK AI",
+  "description": "Your AI, Your Power",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080611",
+  "theme_color": "#080611"
+}
